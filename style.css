@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+}
+
+.game-container {
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.scoreboard div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.scoreboard span {
+    font-size: 13px;
+    color: #bbb;
+}
+
+.scoreboard strong {
+    font-size: 24px;
+}
+
+#status {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 55px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.03);
+}
+
+.cell.x {
+    color: #00e5ff;
+    text-shadow: 0 0 20px #00e5ff;
+}
+
+.cell.o {
+    color: #ff4ecd;
+    text-shadow: 0 0 20px #ff4ecd;
+}
+
+.cell.winner {
+    background: rgba(0, 255, 150, 0.2);
+    animation: pulse 0.8s infinite alternate;
+}
+
+#restartBtn {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00e5ff, #ff4ecd);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#restartBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 78, 205, 0.4);
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+}
+
+@media (max-width: 450px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .cell {
+        font-size: 42px;
+    }
+}
